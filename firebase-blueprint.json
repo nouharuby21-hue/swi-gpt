@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "LoreEntry": {
+      "title": "Lore Entry",
+      "description": "A piece of shared community lore or secret.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string", "enum": ["Character", "World", "Timeline", "Generic"] },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "isSpoiler": { "type": "boolean" },
+        "createdBy": { "type": "string", "description": "UID of the user who added this lore" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "question", "answer", "isSpoiler"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message in a chat session.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["role", "text", "timestamp"]
+    },
+    "GlobalFeedItem": {
+      "title": "Global Feed Item",
+      "description": "A public record of a question asked to SWI.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string" },
+        "userDisplayName": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["question", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/lore/{loreId}": {
+      "schema": "LoreEntry",
+      "description": "Shared community lore database."
+    },
+    "/global_feed/{feedId}": {
+      "schema": "GlobalFeedItem",
+      "description": "Live feed of questions being asked."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": "ChatMessage",
+      "description": "Private chat history for each user."
+    }
+  }
+}
